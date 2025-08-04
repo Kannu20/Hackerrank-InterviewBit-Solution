@@ -1,0 +1,627 @@
+// 1Q - Plus And Minus
+
+public static void plusMinus(List<Integer> arr) {
+    float pos = 0;
+    float neg = 0;
+    float zero = 0;
+
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr.get(i) > 0) {
+            pos++;
+        } else if (arr.get(i) < 0) {
+            neg++;
+        } else {
+            zero++;
+        }
+    }
+    neg = neg/arr.size();
+    zero = zero/arr.size();
+    System.out.println(pos);
+    System.out.println(neg);
+    System.out.println(zero);
+
+}
+
+// 2Q - Lonely Integer
+
+public static int lonelyinteger(List<Integer> a) {
+    int result = 0;
+    for (int num : a) {
+        result ^= num; // XORing each number
+    }
+    return result;
+}
+
+
+// 3Q - Diagonal Difference
+
+public static int diagonalDifference(List<List<Integer>> arr) {
+    // Write your code here
+    int n = arr.size();
+    int leftDiagonal = 0;
+    int rightDiagonal = 0;
+    
+    for(int i = 0; i<n; i++) {
+        leftDiagonal += arr.get(i).get(i);
+        rightDiagonal += arr.get(i).get(n-1-i);
+    }
+    return Math.abs(leftDiagonal-rightDiagonal);
+}
+
+// 4Q - Counting Sort 1
+
+public static List<Integer> countingSort(List<Integer> arr) {
+    // Write your code here
+    List<Integer> freq = new ArrayList<>(100);
+    
+    for(int i=0; i<100; i++) freq.add(0);
+    
+    for(int i: arr) freq.set(i,freq.get(i)+1);
+    
+    return freq;
+}
+
+
+// 5Q - Tower Breaker
+
+public static int towerBreakers(int n, int m) {
+    // Write your code here
+     if (m == 1 || n % 2 == 0) {
+            return 2; // Player 2 wins
+        } else {
+            return 1; // Player 1 wins
+        }
+
+    }
+
+}
+
+// 6Q - Ceaser Cipher
+
+ public static String caesarCipher(String s, int k) {
+    // Write your code here
+     StringBuilder result = new StringBuilder();
+        k = k % 26; // Normalize large shifts
+
+        for (char c : s.toCharArray()) {
+            if (Character.isUpperCase(c)) {
+                // Shift uppercase letters
+                char shifted = (char) ((c - 'A' + k) % 26 + 'A');
+                result.append(shifted);
+            } else if (Character.isLowerCase(c)) {
+                // Shift lowercase letters
+                char shifted = (char) ((c - 'a' + k) % 26 + 'a');
+                result.append(shifted);
+            } else {
+                // Keep non-alphabet characters as is
+                result.append(c);
+            }
+        }
+
+        return result.toString();
+
+    }
+
+
+// 7Q - Grid Chanllange
+
+public static String gridChallenge(List<String> grid) {
+    // Write your code here
+      int n = grid.size();
+
+        // Step 1: Sort each row and update the list
+        for (int i = 0; i < n; i++) {
+            char[] rowArr = grid.get(i).toCharArray();
+            Arrays.sort(rowArr);
+            grid.set(i, new String(rowArr)); // Replace original row with sorted row
+        }
+
+        // Step 2: Check columns
+        for (int col = 0; col < grid.get(0).length(); col++) {
+            for (int row = 1; row < n; row++) {
+                if (grid.get(row).charAt(col) < grid.get(row - 1).charAt(col)) {
+                    return "NO";
+                }
+            }
+        }
+
+        return "YES";
+  }
+
+// 8Q - Super Digit
+
+public class Result {
+
+    // Recursive super digit function
+    public static int superDigit(String n, int k) {
+        // Step 1: Calculate initial sum of digits in n
+        long sum = 0;
+        for (char ch : n.toCharArray()) {
+            sum += ch - '0';  // convert char to digit
+        }
+
+        // Step 2: Multiply sum with k
+        sum = sum * k;
+
+        // Step 3: Call helper function to find super digit of this total
+        return findSuperDigit(sum);
+    }
+
+    // Step 3: Recursive helper to get super digit
+    public static int findSuperDigit(long num) {
+        // Base case: if single digit, return it
+        if (num < 10) return (int) num;
+
+        long newSum = 0;
+        while (num > 0) {
+            newSum += num % 10;
+            num /= 10;
+        }
+
+        // Recurse again
+        return findSuperDigit(newSum);
+    }
+}
+
+// 9Q - New Year Chaos
+
+public class Result {
+
+    public static void minimumBribes(List<Integer> q) {
+        int totalBribes = 0;
+
+        // Traverse the queue
+        for (int i = 0; i < q.size(); i++) {
+            int currentPerson = q.get(i);
+
+            // Check if person has moved more than 2 places ahead
+            if (currentPerson - (i + 1) > 2) {
+                System.out.println("Too chaotic");
+                return;
+            }
+
+            // Check how many people have bribed currentPerson
+            // Only check from max(0, currentPerson - 2) to i-1
+            for (int j = Math.max(0, currentPerson - 2); j < i; j++) {
+                if (q.get(j) > currentPerson) {
+                    totalBribes++;
+                }
+            }
+        }
+
+        System.out.println(totalBribes);
+    }
+}
+
+
+// 10Q - Balanced Brackets
+
+ public static String isBalanced(String s) {
+    // Write your code here
+    Stack<Character> stack = new Stack<>();
+    
+    for(int i = 0; i < s.length(); i++) {
+        char ch = s.charAt(i);
+        
+        if(ch == '(' || ch == '[' || ch == '{') {
+            stack.push(ch);
+        }
+        
+        else if (ch == ')' || ch == ']' || ch == '}') {
+            if(stack.isEmpty()) {
+                return "NO";
+            }
+            
+            char top = stack.pop();
+            
+            if((ch == ')' && top != '(') ||
+               (ch == ']' && top != '[') ||
+               (ch == '}' && top != '{')) {
+                return "NO";
+               }
+        }
+    }
+    return stack.isEmpty() ? "YES" : "NO";
+    }
+
+}
+
+// 11Q - Queue Using Two Stack
+
+public class Solution {
+    static class MyQueue {
+        Stack<Integer> stackNewest = new Stack<>();
+        Stack<Integer> stackOldest = new Stack<>();
+
+        // Add element to the end of the queue
+        public void enqueue(int value) {
+            stackNewest.push(value);
+        }
+
+        // Shift elements to stackOldest only if needed
+        private void shiftStacks() {
+            if (stackOldest.isEmpty()) {
+                while (!stackNewest.isEmpty()) {
+                    stackOldest.push(stackNewest.pop());
+                }
+            }
+        }
+
+        // Remove the element from the front of the queue
+        public void dequeue() {
+            shiftStacks();
+            if (!stackOldest.isEmpty()) {
+                stackOldest.pop();
+            }
+        }
+
+        // Get the front element without removing it
+        public int peek() {
+            shiftStacks();
+            if (!stackOldest.isEmpty()) {
+                return stackOldest.peek();
+            }
+            return -1;
+        }
+    }
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+         Scanner scan = new Scanner(System.in);
+        int queries = scan.nextInt();
+        MyQueue queue = new MyQueue();
+
+        while (queries-- > 0) {
+            int type = scan.nextInt();
+            if (type == 1) {
+                int value = scan.nextInt();
+                queue.enqueue(value);
+            } else if (type == 2) {
+                queue.dequeue();
+            } else if (type == 3) {
+                System.out.println(queue.peek());
+            }
+        }
+        scan.close();
+    }
+}
+
+// Mock Test - 5 (Pairs)
+
+public static int pairs(int k, List<Integer> arr) {
+
+    Set<Integer> set = new HashSet<>();
+    int count = 0;
+    
+    for(int num : arr) {
+        set.add(num);
+    }
+    
+    for(int num : arr) {
+        if(set.contains(num + k)) {
+            count++;
+        }
+    }
+    
+    return count;
+
+    }
+
+// Mock Test - 4 (Truck Tour)
+
+public static int truckTour(List<List<Integer>> petrolpumps) {
+ // Write your code here
+  int totalPetrol = 0;
+  int totalDistance = 0;
+  int tank = 0;
+ int start = 0;
+ for (int i = 0; i < petrolpumps.size(); i++) {
+ int petrol = petrolpumps.get(i).get(0);
+ int distance = petrolpumps.get(i).get(1);
+ totalPetrol += petrol;
+ totalDistance += distance;
+ tank += petrol - distance;
+ if (tank < 0) {
+ start = i + 1;
+ tank = 0;
+ }
+ }
+if (totalPetrol >= totalDistance) {
+ return start;
+ } else {
+ return -1;
+ }
+ }
+
+
+// 12Q - Simple Text Editor
+
+ public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        
+        Scanner scanner = new Scanner(System.in);
+        int Q = scanner.nextInt(); // Total number of operations
+        scanner.nextLine(); // Consume leftover newline
+
+        StringBuilder text = new StringBuilder(); // Holds our current text
+        Stack<String> history = new Stack<>();    // Keeps previous states for undo
+
+        for (int i = 0; i < Q; i++) {
+            String[] parts = scanner.nextLine().split(" ");
+            int operation = Integer.parseInt(parts[0]);
+
+            switch (operation) {
+                case 1: // append W
+                    history.push(text.toString()); // Save current state before modifying
+                    text.append(parts[1]);         // Append the string
+                    break;
+
+                case 2: // delete k
+                    history.push(text.toString()); // Save current state
+                    int k = Integer.parseInt(parts[1]);
+                    text.delete(text.length() - k, text.length()); // Delete last k characters
+                    break;
+
+                case 3: // print k
+                    int pos = Integer.parseInt(parts[1]);
+                    System.out.println(text.charAt(pos - 1)); // 1-based index, so subtract 1
+                    break;
+
+                case 4: // undo
+                    if (!history.isEmpty()) {
+                        text = new StringBuilder(history.pop()); // Restore last state
+                    }
+                    break;
+            }
+        }
+
+        scanner.close();
+    }
+
+//13Q - Lego Blocks
+
+public static int legoBlocks(int n, int m) {
+    // Write your code here
+     int MOD = 1000000007;
+
+    // Step 1: Count all ways to build 1 row of width `m` using bricks (1, 2, 3, 4)
+    long[] waysForRow = new long[m + 1];
+    waysForRow[0] = 1; // base case: 1 way to build width 0 (no bricks)
+
+    for (int i = 1; i <= m; i++) {
+        for (int brick = 1; brick <= 4; brick++) {
+            if (i - brick >= 0) {
+                waysForRow[i] = (waysForRow[i] + waysForRow[i - brick]) % MOD;
+            }
+        }
+    }
+
+    // Step 2: Total ways to build wall of height `n` (each row independent)
+    long[] totalWays = new long[m + 1];
+    for (int i = 1; i <= m; i++) {
+        totalWays[i] = modPow(waysForRow[i], n, MOD);  // Raise to power n
+    }
+
+    // Step 3: Subtract walls with vertical cracks to get solid walls
+    long[] solidWays = new long[m + 1];
+    solidWays[0] = 1; // base case: solid wall of width 0 is valid (1 way)
+    for (int i = 1; i <= m; i++) {
+        solidWays[i] = totalWays[i];
+        for (int j = 1; j < i; j++) {
+            solidWays[i] = (solidWays[i] - (solidWays[j] * totalWays[i - j]) % MOD + MOD) % MOD;
+        }
+    }
+
+    return (int) solidWays[m];
+}
+
+// Fast modular exponentiation
+private static long modPow(long base, int exp, int mod) {
+    long result = 1;
+    base %= mod;
+    while (exp > 0) {
+        if ((exp & 1) == 1) {
+            result = (result * base) % mod;
+        }
+        base = (base * base) % mod;
+        exp >>= 1;
+    }
+    return result;
+    }
+
+
+// 14Q - Jesse and Cookies
+
+public static int cookies(int k, List<Integer> A) {
+    // Write your code here
+    PriorityQueue<Integer> pq = new PriorityQueue<>();
+    
+    pq.addAll(A);
+    
+    int operations = 0;
+    
+    while(pq.size() >= 2 && pq.peek() < k) {
+        int leastSweet = pq.poll();
+        int secondLeastSweet = pq.poll();
+        
+        int newSweet = leastSweet + 2*secondLeastSweet;
+        pq.offer(newSweet);
+        operations++;
+    }
+    if(!pq.isEmpty() && pq.peek() >= k) {
+        return operations;
+    } else {
+        return -1;
+    }
+ }
+
+}
+
+// 15Q - Pre Order Traversal
+
+  public static void preOrder(Node root) {
+      if(root == null) return;
+      
+      System.out.print(root.data + " ");
+      preOrder(root.left);
+      preOrder(root.right);
+    }
+
+// 16Q - Huffman Decoding
+
+	void decode(String s, Node root) {
+      Node newNode = root;
+      
+      for(int i=0; i<s.length(); i++){
+        newNode = s.charAt(i) == '1' ?newNode.right:newNode.left;
+        
+        if(newNode.right==null && newNode.left==null){
+            System.out.print(newNode.data);
+            newNode = root;
+        }
+      }  
+
+       
+    }
+
+// 17Q - No Prefix Set
+
+ static class Node {
+        Node[] children = new Node[26]; // for letters a-z
+        boolean isEndOfWord = false;
+    }
+    public static void noPrefix(List<String> words) {
+    // Write your code here
+     Node root = new Node();
+
+        for (String word : words) {
+            Node current = root;
+            boolean isPrefix = false;
+
+            for (int i = 0; i < word.length(); i++) {
+                int idx = word.charAt(i) - 'a';
+
+                if (current.children[idx] == null) {
+                    current.children[idx] = new Node();
+                }
+
+                current = current.children[idx];
+
+                if (current.isEndOfWord) {
+                    isPrefix = true;
+                    break;
+                }
+            }
+
+            for (Node child : current.children) {
+                if (child != null) {
+                    isPrefix = true;
+                    break;
+                }
+            }
+
+            if (isPrefix) {
+                System.out.println("BAD SET");
+                System.out.println(word);
+                return;
+            }
+
+            current.isEndOfWord = true;
+        }
+
+        System.out.println("GOOD SET");
+    }
+
+// 18Q - Zig-Zag Sequence
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner kb = new Scanner(System.in);
+        int test_cases = kb.nextInt();
+        while (test_cases-- > 0) {
+            int n = kb.nextInt();
+            int[] a = new int[n];
+            for (int i = 0; i < n; i++) {
+                a[i] = kb.nextInt();
+            }
+            findZigZagSequence(a, n);
+        }
+    }
+
+    public static void findZigZagSequence(int[] a, int n) {
+        Arrays.sort(a);  // Step 1: sort array
+        int mid = (n - 1) / 2;
+
+        // Step 2: Swap mid and last element
+        int temp = a[mid];
+        a[mid] = a[n - 1];
+        a[n - 1] = temp;
+
+        // Step 3: Reverse the second half (from mid+1 to n-2)
+        int st = mid + 1;
+        int ed = n - 2;  // NOT n-1 because it's now at mid
+
+        while (st < ed) {
+            temp = a[st];
+            a[st] = a[ed];
+            a[ed] = temp;
+            st++;
+            ed--;
+        }
+
+        // Step 4: Print result
+        for (int i = 0; i < n; i++) {
+            if (i > 0) System.out.print(" ");
+            System.out.print(a[i]);
+        }
+        System.out.println();
+    }
+}
+
+// 19Q - Min-Max sum
+
+ public static void miniMaxSum(int[] arr) {
+        long totalSum = 0;
+        int min = arr[0];
+        int max = arr[0];
+
+        for (int i = 0; i < arr.length; i++) {
+            totalSum += arr[i];
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        long minSum = totalSum - max;
+        long maxSum = totalSum - min;
+
+        System.out.println(minSum + " " + maxSum);
+    }
+
+// 20Q - Time Conversion
+
+    public static String timeConversion(String s) {
+        String meridian = s.substring(8);      
+        String hourStr = s.substring(0, 2);     
+        int hour = Integer.parseInt(hourStr);
+
+        if (meridian.equals("AM")) {
+            if (hour == 12) {
+                hour = 0; // 12 AM becomes 00
+            }
+        } else { // PM
+            if (hour != 12) {
+                hour += 12; 
+            }
+        }
+
+        String hour24 = String.format("%02d", hour);
+        return hour24 + s.substring(2, 8); // return hour + ":mm:ss"
+    }
